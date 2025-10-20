@@ -1,0 +1,263 @@
+/* AvatarEditorModal.css */
+.avatar-editor-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  padding: 20px;
+}
+
+.avatar-editor-modal .modal-content {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1e1e1e 100%);
+  border-radius: 16px;
+  padding: 30px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  border: 1px solid #444;
+}
+
+.avatar-editor-modal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #444;
+}
+
+.avatar-editor-modal .modal-header h2 {
+  color: white;
+  margin: 0;
+  font-size: 20px;
+}
+
+.avatar-editor-modal .modal-header p {
+  color: #aaa;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+.avatar-editor-modal .close-button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 10px;
+  margin-left: 10px;
+}
+
+.avatar-editor-modal .close-button:hover {
+  color: #ff6b6b;
+}
+
+.avatar-editor-modal .editor-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+  min-height: 400px;
+}
+
+.avatar-editor-modal .image-container {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  background-color: #333;
+  background-image: 
+    linear-gradient(45deg, #555 25%, transparent 25%), 
+    linear-gradient(-45deg, #555 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #555 75%), 
+    linear-gradient(-45deg, transparent 75%, #555 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.avatar-editor-modal .original-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.avatar-editor-modal .crop-area {
+  position: absolute;
+  border: 3px solid #4CAF50;
+  box-sizing: border-box;
+  background-color: rgba(76, 175, 80, 0.1);
+  pointer-events: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.avatar-editor-modal .crop-area-inner {
+  width: 100%;
+  height: 100%;
+  cursor: move;
+}
+
+.avatar-editor-modal .resize-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #4CAF50;
+  border: 2px solid white;
+  cursor: nwse-resize;
+  z-index: 10;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+}
+
+.avatar-editor-modal .resize-handle:hover {
+  background-color: #66BB6A;
+  transform: scale(1.2);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.avatar-editor-modal .resize-handle.tl {
+  top: -6px;
+  left: -6px;
+  cursor: nw-resize;
+}
+
+.avatar-editor-modal .resize-handle.tr {
+  top: -6px;
+  right: -6px;
+  cursor: ne-resize;
+}
+
+.avatar-editor-modal .resize-handle.bl {
+  bottom: -6px;
+  left: -6px;
+  cursor: sw-resize;
+}
+
+.avatar-editor-modal .resize-handle.br {
+  bottom: -6px;
+  right: -6px;
+  cursor: se-resize;
+}
+
+.avatar-editor-modal .thumbnails-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.avatar-editor-modal .thumbnail-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar-editor-modal .thumbnail {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background-image: 
+    linear-gradient(45deg, #ccc 25%, transparent 25%), 
+    linear-gradient(-45deg, #ccc 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #ccc 75%), 
+    linear-gradient(-45deg, transparent 75%, #ccc 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+}
+
+.avatar-editor-modal .thumbnail.circle {
+  border-radius: 50%;
+}
+
+.avatar-editor-modal .thumbnail-wrapper span {
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+
+.avatar-editor-modal .modal-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.avatar-editor-modal .save-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.avatar-editor-modal .save-button:hover {
+  background-color: #45a049;
+}
+
+.avatar-editor-modal .avatar-editor-loading {
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .avatar-editor-modal .editor-container {
+    flex-direction: column;
+    align-items: center;
+    min-height: auto;
+  }
+  
+  .avatar-editor-modal .image-container {
+    min-height: 220px;
+    width: 100%;
+  }
+  
+  .avatar-editor-modal .thumbnails-container {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    height: auto;
+    width: 100%;
+  }
+  
+  .avatar-editor-modal .modal-content {
+    padding: 15px;
+    max-width: 95%;
+  }
+  
+  .avatar-editor-modal .thumbnail-wrapper {
+    gap: 10px;
+  }
+  
+  .avatar-editor-modal .thumbnail {
+    width: 80px;
+    height: 80px;
+  }
+}
